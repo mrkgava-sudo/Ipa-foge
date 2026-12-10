@@ -31,7 +31,7 @@
 <script>
 const $=id=>document.getElementById(id);let audioOn=false,ctx=null,phase=1,attempt=0,typingTimer=null,popupTimer=null;
 function tone(freq=90,dur=.22,type='sawtooth',vol=.05){if(!audioOn)return;try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(freq,ctx.currentTime);g.gain.setValueAtTime(vol,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+dur);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+dur)}catch(e){}}
-function scare(){tone(48,.65,'sawtooth',.16);setTimeout(()=>tone(34,.8,'square',.1),70);$('flash').classList.remove('hit');void $('flash').offsetWidth;$('flash').classList.add('hit');document.body.classList.add('glitch');setTimeout(()=>$('body')?.classList.remove('glitch'),450)}
+function scare(){tone(48,.65,'sawtooth',.16);setTimeout(()=>tone(34,.8,'square',.1),70);$('flash').classList.remove('hit');void $('flash').offsetWidth;$('flash').classList.add('hit');document.body.classList.add('glitch');setTimeout(()=>document.body.classList.remove('glitch'),450)}
 $('sound').onclick=()=>{audioOn=!audioOn;$('sound').textContent='ЗВУК: '+(audioOn?'ВКЛ':'ВЫКЛ');if(audioOn){tone(110,.15,'sine',.04);setTimeout(()=>tone(55,.35,'sawtooth',.08),120)}};
 function show(n){phase=n;document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$('s'+n).classList.add('active')}
 const lines=['> неизвестный клиент подключён','> проверка локального окружения...','> найдено активное окно','> идентификатор: 0xA91F-77','> попытка завершить процесс: ОТКАЗ','> наблюдение активно','> канал управления потерян','> НЕ ПЫТАЙТЕСЬ ЗАКРЫТЬ ОКНО'];
